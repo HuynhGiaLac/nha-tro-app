@@ -1,19 +1,19 @@
 # Biên bản họp Sprint Planning – Sprint 3
 
 **Dự án:** Ứng dụng quản lý nhà trọ tích hợp chatbot AI
-**Thời gian:** [ĐIỀN ngày giờ, ví dụ 28/11/2026, 19:00 – 20:00]
-**Hình thức:** [ĐIỀN: trực tiếp tại … / họp online qua Google Meet, Zalo]
+**Thời gian:** 28/11/2026, 19:00 – 20:00
+**Hình thức:** Họp online qua Zalo
 **Chủ trì:** Ngô Huỳnh Thế (PM / Scrum Master)
 **Thư ký:** Võ Minh Nhựt
 
 ## 1. Thành phần
 | Thành viên | Vai trò | Có mặt |
 |---|---|---|
-| Ngô Huỳnh Thế | PM / Scrum Master | [ĐIỀN Có/Vắng] |
-| Lê Văn Phúc | Backend Developer | [ĐIỀN] |
-| Võ Minh Nhựt | UI/UX, Truyền thông | [ĐIỀN] |
-| Huỳnh Gia Lạc | Frontend Developer | [ĐIỀN] |
-| Nguyễn Quang Tiến | QA / Tester | [ĐIỀN] |
+| Ngô Huỳnh Thế | PM / Scrum Master | Có |
+| Lê Văn Phúc | Backend Developer | Có |
+| Võ Minh Nhựt | UI/UX, Truyền thông | Có |
+| Huỳnh Gia Lạc | Frontend Developer | Có |
+| Nguyễn Quang Tiến | QA / Tester | Có |
 
 ## 2. Mục tiêu Sprint 3 (28/11 – 04/12/2026)
 Hoàn thành đăng nhập, phân quyền 3 vai trò, quản lý phòng và người thuê; demo v0.1 tại Sprint Review ngày 04/12 (mốc M3).
@@ -29,15 +29,14 @@ Hoàn thành đăng nhập, phân quyền 3 vai trò, quản lý phòng và ngư
 
 ## 4. Nội dung thảo luận và quyết định
 - Thống nhất quy trình: mỗi việc tạo nhánh riêng, commit ghi mã Jira, tạo Pull Request có người review rồi mới merge.
-- [ĐIỀN thêm quyết định khác của buổi họp]
+- Quản lý toàn bộ công việc trên Jira (space Quản Lý Phòng Trọ), mỗi việc gắn mã WBS; đặt Priority theo mức ưu tiên trong phát biểu phạm vi; Lạc duyệt và merge Pull Request.
 
 ## 5. Khó khăn, rủi ro nêu ra
-- [ĐIỀN, ví dụ: một số thành viên chưa quen Git; lịch học trùng giờ làm]
+- Một số thành viên chưa quen Git, GitHub; khối lượng kỹ thuật dồn vào một người → hướng dẫn cả nhóm commit trên web GitHub, ghi vào sổ rủi ro.
 
 ## 6. Lịch tiếp theo
-- Daily Scrum: [ĐIỀN, ví dụ 21:00 mỗi tối qua Zalo]
-- Sprint Review và Retrospective: thứ Sáu 04/12/2026, [ĐIỀN giờ]
-- Sprint Planning Sprint 4: thứ Bảy 05/12/2026, [ĐIỀN giờ]
+- Daily Scrum: 21:00 mỗi tối qua Zalo
+- Sprint Review và Retrospective: thứ Sáu 04/12/2026, 19:00
+- Sprint Planning Sprint 4: thứ Bảy 05/12/2026, 19:00
 
 Thư ký: Võ Minh Nhựt
-
