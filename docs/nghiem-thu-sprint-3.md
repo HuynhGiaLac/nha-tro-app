@@ -43,10 +43,10 @@ Người dùng đăng nhập theo 3 vai trò (quản trị, chủ trọ, ngườ
 - | [LLLL-74] | Test case chức năng | Tiến | Có test case và kết quả chạy | [Chưa đạt] |
 - | [LLLL-75] | Kiểm thử API bằng Postman | Tiến | Bộ request Postman chạy được | [Chưa đạt] |
 - | [LLLL-76] | Kiểm thử bảo mật cơ bản | Tiến | Kiểm tra phân quyền, mật khẩu băm | [Chưa đạt] |
-- Lỗi phát hiện (ghi thành issue Bug trên Jira): [ĐIỀN mã Jira hoặc "Không"]
+- Lỗi phát hiện (ghi thành issue Bug trên Jira): [Không]
 
 ## 4. Góp ý của đại diện chủ trọ
-[ĐIỀN góp ý sau buổi demo, ví dụ: muốn chữ to hơn, thêm cột ghi chú, thêm icon menu, test case tạo app di động, chỉnh màu giao diện. ]
+[góp ý sau buổi demo: muốn chữ to hơn, thêm cột ghi chú, thêm icon menu, test case tạo app di động, chỉnh màu giao diện. ]
 
 ## 5. Kết luận
 ☐ Chưa đạt – lý do: [Chỉ tiêu thử nghiệm làm việc chưa đạt.]
