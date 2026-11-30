@@ -1,4 +1,3 @@
-==================== PHÚC: docs/phan-tich-lam-hay-mua.md ====================
 # Phân tích làm hay mua (Make or Buy)
 
 **Người lập:** Lê Văn Phúc (Backend Developer)
