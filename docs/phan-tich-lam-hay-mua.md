@@ -5,7 +5,7 @@
 **Ngân sách theo WBS:** dịch vụ LLM 800.000 đ; VPS và tên miền 750.000 đ
 
 Giá các dịch vụ thay đổi thường xuyên. Phúc tra giá trên trang chính thức
-của từng nhà cung cấp tại ngày lập và ghi vào các ô [ĐIỀN].
+của từng nhà cung cấp tại ngày lập và ghi vào các ô.
 
 ## 1. Chatbot AI: tự triển khai mô hình hay mua dịch vụ API?
 
