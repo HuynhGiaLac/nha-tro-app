@@ -128,7 +128,7 @@ function RoomForm({ room, houses, onClose, onSaved }) {
           <Field label="Tầng"><input type="number" min="0" value={form.floor} onChange={set('floor')} /></Field>
         </div>
         <div className="grid-2">
-          <Field label="Giá thuê (VNĐ/tháng) *"><input type="number" min="1" step="1000" required value={form.base_rent} onChange={set('base_rent')} /></Field>
+          <Field label="Giá thuê (VNĐ/tháng) *"><input type="number" min="1" step="1" required value={form.base_rent} onChange={set('base_rent')} /></Field>
           <Field label="Diện tích (m²)"><input type="number" min="0" step="0.1" value={form.area_m2} onChange={set('area_m2')} /></Field>
         </div>
         <Field label="Số người tối đa"><input type="number" min="1" value={form.max_occupants} onChange={set('max_occupants')} /></Field>
