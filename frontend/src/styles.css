@@ -119,6 +119,7 @@ input:focus, select:focus { outline: 2px solid #99f6e4; border-color: var(--prim
 .auth-card { background: var(--card); padding: 28px; border-radius: 14px; width: 100%; max-width: 480px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 .auth-card h1 { color: var(--primary); font-size: 1.5rem; }
 .auth-links { display: flex; justify-content: space-between; margin-top: 14px; font-size: .9rem; }
+.install-row { margin-top: 12px; }
 .center-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 
 /* ---- Điện thoại ---- */
