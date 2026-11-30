@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ROLE_LABEL } from '../api';
+import InstallButton from './InstallButton';
 
 // Menu theo vai trò. Các Sprint sau thêm mục: Hợp đồng, Điện nước, Hóa đơn, Công nợ, Báo cáo, Chatbot...
 const MENU = {
@@ -30,6 +31,7 @@ export default function Layout() {
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Mở menu">☰</button>
         <span className="brand">Nhà trọ</span>
         <div className="topbar-right">
+          <InstallButton />
           <NavLink to="/profile" className="user-chip">
             {user.full_name} <small>{ROLE_LABEL[user.role]}</small>
           </NavLink>

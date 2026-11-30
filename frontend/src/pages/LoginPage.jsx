@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Alert, Field } from '../components/ui';
+import InstallButton from '../components/InstallButton';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -42,6 +43,7 @@ export default function LoginPage() {
           <Link to="/forgot-password">Quên mật khẩu?</Link>
           <Link to="/register">Đăng ký chủ trọ</Link>
         </div>
+        <div className="install-row"><InstallButton className="btn btn-ghost btn-block" /></div>
       </form>
     </div>
   );
