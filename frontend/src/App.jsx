@@ -12,6 +12,13 @@ import TenantsPage from './pages/TenantsPage';
 import UsersPage from './pages/UsersPage';
 import ProfilePage from './pages/ProfilePage';
 import MyRoomPage from './pages/MyRoomPage';
+import ContractsPage from './pages/ContractsPage';
+import ContractExpiringPage from './pages/ContractExpiringPage';
+import ReadingsPage from './pages/ReadingsPage';
+import InvoicesPage from './pages/InvoicesPage';
+import InvoiceDetailPage from './pages/InvoiceDetailPage';
+import PricingPage from './pages/PricingPage';
+import MyInvoicesPage from './pages/MyInvoicesPage';
 
 // Chặn truy cập theo vai trò ở giao diện (back-end vẫn kiểm tra lại)
 function Protected({ roles, children }) {
@@ -45,6 +52,14 @@ export default function App() {
         <Route path="tenants" element={<Protected roles={['landlord', 'admin']}><TenantsPage /></Protected>} />
         <Route path="users" element={<Protected roles={['admin']}><UsersPage /></Protected>} />
         <Route path="my-room" element={<Protected roles={['tenant']}><MyRoomPage /></Protected>} />
+        {/* Sprint 4 */}
+        <Route path="contracts" element={<Protected roles={['landlord', 'admin']}><ContractsPage /></Protected>} />
+        <Route path="contracts/expiring" element={<Protected roles={['landlord', 'admin']}><ContractExpiringPage /></Protected>} />
+        <Route path="readings" element={<Protected roles={['landlord', 'admin']}><ReadingsPage /></Protected>} />
+        <Route path="invoices" element={<Protected roles={['landlord', 'admin']}><InvoicesPage /></Protected>} />
+        <Route path="invoices/:id" element={<InvoiceDetailPage />} />
+        <Route path="pricing" element={<Protected roles={['landlord', 'admin']}><PricingPage /></Protected>} />
+        <Route path="my-invoices" element={<Protected roles={['tenant']}><MyInvoicesPage /></Protected>} />
         <Route path="profile" element={<ProfilePage />} />
       </Route>
 

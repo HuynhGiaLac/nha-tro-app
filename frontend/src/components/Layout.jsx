@@ -4,20 +4,23 @@ import { useAuth } from '../context/AuthContext';
 import { ROLE_LABEL } from '../api';
 import InstallButton from './InstallButton';
 
-// Menu theo vai trò. Các Sprint sau thêm mục: Hợp đồng, Điện nước, Hóa đơn, Công nợ, Báo cáo, Chatbot...
+// Menu theo vai trò. Các Sprint sau thêm mục: Công nợ, Báo cáo, Chatbot...
+const LANDLORD_MENU = [
+  { to: '/dashboard', label: 'Tổng quan', icon: '▦' },
+  { to: '/rooms', label: 'Phòng', icon: '⌂' },
+  { to: '/tenants', label: 'Người thuê', icon: '☺' },
+  { to: '/contracts', label: 'Hợp đồng', icon: '✎' },
+  { to: '/readings', label: 'Điện nước', icon: '⚡' },
+  { to: '/invoices', label: 'Hóa đơn', icon: '₫' },
+  { to: '/pricing', label: 'Đơn giá', icon: '⚖' },
+];
 const MENU = {
-  landlord: [
-    { to: '/dashboard', label: 'Tổng quan', icon: '▦' },
-    { to: '/rooms', label: 'Phòng', icon: '⌂' },
-    { to: '/tenants', label: 'Người thuê', icon: '☺' },
+  landlord: LANDLORD_MENU,
+  admin: [{ to: '/users', label: 'Tài khoản', icon: '⚙' }, ...LANDLORD_MENU],
+  tenant: [
+    { to: '/my-room', label: 'Phòng của tôi', icon: '⌂' },
+    { to: '/my-invoices', label: 'Hóa đơn', icon: '₫' },
   ],
-  admin: [
-    { to: '/users', label: 'Tài khoản', icon: '⚙' },
-    { to: '/dashboard', label: 'Tổng quan', icon: '▦' },
-    { to: '/rooms', label: 'Phòng', icon: '⌂' },
-    { to: '/tenants', label: 'Người thuê', icon: '☺' },
-  ],
-  tenant: [{ to: '/my-room', label: 'Phòng của tôi', icon: '⌂' }],
 };
 
 export default function Layout() {
