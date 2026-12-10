@@ -23,7 +23,14 @@ router.get('/me', authenticate, authorize('tenant'), asyncHandler(async (req, re
   const [roommates] = rows[0].room_id
     ? await pool.query('SELECT full_name FROM tenants WHERE room_id = ? AND is_active = 1 AND id <> ?', [rows[0].room_id, rows[0].id])
     : [[]];
-  res.json({ ...rows[0], roommates: roommates.map((r) => r.full_name) });
+  // Sprint 4: hợp đồng đang hiệu lực của phòng
+  const [contracts] = rows[0].room_id
+    ? await pool.query(
+      "SELECT id, start_date, end_date, rent, deposit, billing_day, DATEDIFF(end_date, CURDATE()) AS days_left FROM contracts WHERE room_id = ? AND status = 'active' LIMIT 1",
+      [rows[0].room_id]
+    )
+    : [[]];
+  res.json({ ...rows[0], roommates: roommates.map((r) => r.full_name), contract: contracts[0] || null });
 }));
 
 router.use(authenticate, authorize('admin', 'landlord'));
