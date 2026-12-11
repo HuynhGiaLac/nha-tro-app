@@ -1,13 +1,15 @@
 {
   "name": "nha-tro-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Back-end REST API - Ứng dụng quản lý nhà trọ tích hợp chatbot AI",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "db:init": "node scripts/init-db.js",
-    "db:seed": "node scripts/init-db.js --seed-only"
+    "db:seed": "node scripts/init-db.js --seed-only",
+    "db:seed-s4": "node scripts/seed-sprint4.js",
+    "test": "node --test test/billing.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
