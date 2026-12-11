@@ -1,6 +1,7 @@
 require('dotenv').config();
 const app = require('./app');
 const pool = require('./config/db');
+const { startContractReminderJob } = require('./utils/contractReminder');
 
 if (!process.env.JWT_SECRET) {
   console.error('Thiếu JWT_SECRET trong file .env (xem .env.example)');
@@ -14,6 +15,7 @@ pool.query('SELECT 1')
     app.listen(PORT, () => {
       console.log(`API chạy tại http://localhost:${PORT}`);
       console.log(`Swagger:      http://localhost:${PORT}/api-docs`);
+      startContractReminderJob(); // [1.4.2.5] nhắc hợp đồng sắp hết hạn mỗi ngày
     });
   })
   .catch((err) => {
