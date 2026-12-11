@@ -27,6 +27,11 @@ app.use('/api/users', require('./routes/users.routes'));
 app.use('/api/houses', require('./routes/houses.routes'));
 app.use('/api/rooms', require('./routes/rooms.routes'));
 app.use('/api/tenants', require('./routes/tenants.routes'));
+// Sprint 4: hợp đồng, đơn giá, chỉ số điện nước, hóa đơn
+app.use('/api/contracts', require('./routes/contracts.routes'));
+app.use('/api/pricing', require('./routes/pricing.routes'));
+app.use('/api/readings', require('./routes/readings.routes'));
+app.use('/api/invoices', require('./routes/invoices.routes'));
 
 app.use(notFound);
 app.use(errorHandler);

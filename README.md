@@ -26,6 +26,35 @@ nha-tro-app/
 | 1.3.1.2 | Nhập dữ liệu thật của nhà trọ | ⏳ Nhựt nhập qua giao diện |
 | 1.3.4.x | Kiểm thử | ⏳ Tiến (danh sách gợi ý bên dưới) |
 
+## v0.2 – Sprint 4 (05/12 – 11/12/2026): hợp đồng, điện nước, hóa đơn tháng
+
+| WBS | Nội dung | File chính | Trạng thái |
+|---|---|---|---|
+| 1.4.1.1 | Dữ liệu mẫu chỉ số điện nước, hóa đơn (bảng đã có sẵn trong schema) | `backend/scripts/seed-sprint4.js` | Có code, chờ kiểm thử |
+| 1.4.2.1 | API hợp đồng: tạo, gia hạn, kết thúc | `backend/src/routes/contracts.routes.js` | Có code, chờ kiểm thử |
+| 1.4.2.2 | API ghi chỉ số, chặn chỉ số mới < cũ | `backend/src/routes/readings.routes.js` | Có code, chờ kiểm thử |
+| 1.4.2.3 | Bộ tính hóa đơn, lập hàng loạt | `backend/src/utils/billing.js`, `routes/invoices.routes.js` | Có code + unit test |
+| 1.4.2.4 | API đơn giá điện nước, phí dịch vụ | `backend/src/routes/pricing.routes.js` | Có code, chờ kiểm thử |
+| 1.4.2.5 | Nhắc hợp đồng sắp hết hạn qua email (mỗi ngày) | `backend/src/utils/contractReminder.js` | Có code, chờ kiểm thử |
+| 1.4.3.1 | Màn hình hợp đồng, nhập chỉ số | `frontend/src/pages/ContractsPage.jsx`, `ReadingsPage.jsx` | Có code, chờ kiểm thử |
+| 1.4.3.2 | Xem, in, xuất PDF hóa đơn | `InvoicesPage.jsx`, `InvoiceDetailPage.jsx`, `MyInvoicesPage.jsx` | Có code, chờ kiểm thử |
+| 1.4.3.3 | Trang đơn giá, phí dịch vụ | `PricingPage.jsx` | Có code, chờ kiểm thử |
+| 1.4.3.4 | Hợp đồng sắp hết hạn, lịch sử hợp đồng | `ContractExpiringPage.jsx` | Có code, chờ kiểm thử |
+| 1.4.4.1 | Kiểm thử bộ tính hóa đơn, test case Sprint 4 | `backend/test/billing.test.js`, `docs/test-case-sprint-4.md` | Tiến chạy và ghi kết quả |
+
+**Cập nhật từ Sprint 3 lên Sprint 4 (không mất dữ liệu):** KHÔNG chạy lại `npm run db:init`. Các bảng Sprint 4 đã có sẵn trong CSDL. Chỉ cần:
+
+```bash
+cd backend
+npm run db:seed-s4   # thêm chỉ số điện nước mẫu 2 tháng gần nhất cho nhà trọ demo (chạy lại nhiều lần vẫn an toàn)
+npm test             # chạy kiểm thử bộ tính hóa đơn (không cần MySQL)
+npm run dev
+```
+
+**Luồng demo Sprint 4 (tài khoản chủ trọ):** Đơn giá (kiểm tra giá điện nước, phí) → Điện nước (kỳ tháng trước, nhập/kiểm tra chỉ số) → Lập hóa đơn → Hóa đơn → Xem / In → Xuất PDF. Hợp đồng → Sắp hết hạn → Gửi email nhắc (chưa cấu hình SMTP thì nội dung email in ở terminal backend). Người thuê: Hóa đơn → xem chi tiết.
+
+Tắt nhắc hợp đồng tự động: thêm `CONTRACT_REMINDER=off` vào `.env`. Đổi số ngày nhắc trước: `CONTRACT_REMINDER_DAYS=30`.
+
 ## Cài đặt và chạy (máy mỗi thành viên)
 
 **Cần có:** Node.js 20 trở lên, MySQL 8 (có thể dùng XAMPP hoặc MySQL Workbench), Git.

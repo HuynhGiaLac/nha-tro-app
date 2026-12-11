@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { api, formatMoney } from '../api';
+import { Link } from 'react-router-dom';
+import { api, formatDate, formatMoney } from '../api';
 import { Alert } from '../components/ui';
 
-// Trang chính của người thuê. Sprint 5–6 thêm: hóa đơn, báo đã thanh toán, khung chatbot AI.
+// Trang chính của người thuê. Sprint 4: thông tin hợp đồng, liên kết hóa đơn. Sprint 5–6: chatbot AI, báo đã thanh toán.
 export default function MyRoomPage() {
   const [me, setMe] = useState(null);
   const [error, setError] = useState('');
@@ -27,7 +28,21 @@ export default function MyRoomPage() {
           </dl>
         ) : <p>Bạn chưa được xếp phòng. Vui lòng liên hệ chủ trọ.</p>}
       </div>
-      <p className="muted small">Hóa đơn hằng tháng và trợ lý chatbot sẽ có ở đây từ Sprint 5.</p>
+      {me.contract && (
+        <>
+          <h3>Hợp đồng thuê</h3>
+          <div className="card">
+            <dl className="info">
+              <dt>Thời hạn</dt><dd>{formatDate(me.contract.start_date)} – {formatDate(me.contract.end_date)}{Number(me.contract.days_left) <= 30 && <b className="text-danger"> (còn {me.contract.days_left} ngày)</b>}</dd>
+              <dt>Giá thuê</dt><dd>{formatMoney(me.contract.rent)}/tháng</dd>
+              <dt>Tiền cọc</dt><dd>{formatMoney(me.contract.deposit)}</dd>
+              <dt>Hạn đóng tiền</dt><dd>Trước ngày {me.contract.billing_day} hằng tháng</dd>
+            </dl>
+          </div>
+        </>
+      )}
+      <p><Link to="/my-invoices" className="btn btn-primary">Xem hóa đơn hằng tháng</Link></p>
+      <p className="muted small">Trợ lý chatbot sẽ có ở đây từ Sprint 5.</p>
     </>
   );
 }
