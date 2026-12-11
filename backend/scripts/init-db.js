@@ -1,12 +1,14 @@
 // Khởi tạo CSDL từ database/schema.sql và nạp dữ liệu mẫu.
 //   npm run db:init       -> tạo lại toàn bộ bảng (XÓA dữ liệu cũ) + dữ liệu mẫu
 //   npm run db:seed       -> chỉ nạp dữ liệu mẫu (bảng phải đang trống)
+//   npm run db:seed-s4    -> chỉ thêm dữ liệu Sprint 4, KHÔNG xóa dữ liệu cũ (xem seed-sprint4.js)
 // Dữ liệu mẫu là dữ liệu giả, không chứa thông tin cá nhân thật.
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
+const { seedSprint4 } = require('./seed-sprint4');
 
 const DB_NAME = process.env.DB_NAME || 'nha_tro';
 
@@ -35,7 +37,7 @@ async function run() {
     console.log(`✔ Đã tạo CSDL "${DB_NAME}" và các bảng`);
   }
 
-  const conn = await mysql.createConnection({ ...base, database: DB_NAME });
+  const conn = await mysql.createConnection({ ...base, database: DB_NAME, dateStrings: true });
 
   const hash = (p) => bcrypt.hash(p, 10);
 
@@ -124,6 +126,10 @@ async function run() {
   ]]);
   await conn.query('INSERT INTO system_settings (setting_key, setting_value) VALUES ("chatbot_enabled", "1")');
 
+  // Sprint 4: chỉ số điện nước 2 kỳ gần nhất + hóa đơn kỳ cũ đã thu
+  const s4 = await seedSprint4(conn, [houseId]);
+
+  console.log(`✔ Dữ liệu mẫu Sprint 4: chỉ số kỳ ${s4.older} và ${s4.last}, ${s4.invoiceCount} hóa đơn kỳ ${s4.older} (đã thu)`);
   console.log(`✔ Dữ liệu mẫu: 1 nhà trọ, ${rooms.length} phòng (${occupied.length} đang thuê), ${n + 1} người thuê`);
   console.log('  Tài khoản demo:');
   console.log('   admin@nhatro.local      / Admin@123   (quản trị)');
