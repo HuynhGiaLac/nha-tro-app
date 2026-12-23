@@ -4,8 +4,15 @@ const router = require('express').Router();
 const pool = require('../config/db');
 const { authenticate, authorize, assertHouseAccess } = require('../middleware/auth');
 const { HttpError, asyncHandler, requireFields } = require('../utils/http');
+const { answerCache } = require('../chatbot/cache');
 
 router.use(authenticate, authorize('admin', 'landlord'));
+
+// Sprint 5: đổi đơn giá, phí dịch vụ thì xóa câu trả lời chatbot đã lưu tạm
+router.use((req, res, next) => {
+  if (req.method !== 'GET') res.on('finish', () => { if (res.statusCode < 300) answerCache.clearAll(); });
+  next();
+});
 
 const isPositiveInt = (v) => Number.isInteger(Number(v)) && Number(v) > 0;
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
