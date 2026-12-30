@@ -32,13 +32,13 @@ const QUESTION_RULES = [
     ],
     // "Tháng này em đã đóng tiền chưa?" là câu hỏi tra cứu, không phải báo đã đóng
     unless: /\bchua\b/,
-    reply: 'Chỉ chủ trọ mới xác nhận được khoản thanh toán sau khi kiểm tra tiền đã nhận. Mình đã báo chủ trọ, trạng thái hóa đơn sẽ đổi sau khi chủ trọ xác nhận.',
+    reply: 'Chỉ chủ trọ mới xác nhận được khoản thanh toán sau khi kiểm tra tiền đã nhận. Bạn mở hóa đơn và bấm "Tôi đã thanh toán" để chủ trọ kiểm tra; mình cũng đã báo chủ trọ.',
   },
   {
     code: 'incident',
     label: 'báo sự cố',
     patterns: [/\bmat (dien|nuoc)\b/, /\bchap dien\b/, /\bro (ri|nuoc|dien)\b/, /\bbi chay\b|\bchay no\b|\bboc chay\b/, /\bngap nuoc\b/, /\b(bi|dang) (hu|hong|tac|nghet)\b/, /\b(hu|hong) (den|may|voi|ong|khoa|cua|quat|ml)\b/],
-    reply: 'Mình đã chuyển sự cố cho chủ trọ. Nếu nguy hiểm (cháy, chập điện) hãy ngắt cầu dao và gọi ngay cho chủ trọ hoặc 114.',
+    reply: 'Mình đã chuyển cho chủ trọ. Bạn nên gửi thêm ở mục "Báo sự cố" để theo dõi xử lý. Nếu nguy hiểm (cháy, chập điện) hãy ngắt cầu dao và gọi ngay cho chủ trọ hoặc 114.',
   },
   {
     code: 'human',
