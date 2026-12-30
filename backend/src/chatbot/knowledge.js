@@ -17,8 +17,8 @@ const FAQ = [
   },
   {
     title: 'Cách thanh toán',
-    content: 'Hiện tại bạn chuyển khoản hoặc đóng tiền mặt cho chủ trọ. Sau khi chủ trọ xác nhận, hóa đơn sẽ chuyển sang "Đã thanh toán". Thanh toán bằng mã QR sẽ có trong bản cập nhật sau.',
-    keywords: ['thanh toan', 'chuyen khoan', 'dong tien o dau', 'cach dong', 'tra tien'],
+    content: 'Mở hóa đơn ở mục "Hóa đơn", quét mã VietQR bằng ứng dụng ngân hàng (số tiền và nội dung đã điền sẵn) hoặc đóng tiền mặt cho chủ trọ, rồi bấm "Tôi đã thanh toán". Hóa đơn chuyển "Đã thanh toán" sau khi chủ trọ xác nhận.',
+    keywords: ['thanh toan', 'chuyen khoan', 'dong tien o dau', 'cach dong', 'tra tien', 'ma qr', 'quet qr', 'vietqr'],
   },
   {
     title: 'Đổi mật khẩu',
@@ -26,6 +26,13 @@ const FAQ = [
     keywords: ['mat khau', 'doi mat khau', 'quen mat khau', 'dang nhap'],
   },
 ];
+
+// Sprint 6: báo sự cố
+FAQ.push({
+  title: 'Cách báo sự cố',
+  content: 'Vào mục "Báo sự cố", chọn loại (điện, nước, thiết bị, khác), mô tả rồi gửi. Chủ trọ cập nhật trạng thái Mới, Đang xử lý, Đã xong và bạn sẽ nhận thông báo.',
+  keywords: ['bao su co', 'su co', 'sua chua', 'bao hong'],
+});
 
 const GREETING = 'Xin chào! Mình là trợ lý ảo của nhà trọ. Mình có thể trả lời về hóa đơn, tiền điện nước, hạn đóng tiền, hợp đồng, tiền cọc, đơn giá và nội quy. Cần gặp chủ trọ, bạn gõ "gặp chủ trọ".';
 const UNKNOWN = 'Xin lỗi, mình chưa có thông tin để trả lời câu này. Mình chỉ hỗ trợ các câu hỏi về nhà trọ (hóa đơn, điện nước, hợp đồng, nội quy). Bạn gõ "gặp chủ trọ" nếu muốn chủ trọ trả lời.';

@@ -250,6 +250,7 @@ CREATE TABLE incidents (
   category    ENUM('electric','water','equipment','other') NOT NULL DEFAULT 'other',
   description TEXT NOT NULL,
   status      ENUM('new','in_progress','done') NOT NULL DEFAULT 'new',
+  landlord_note VARCHAR(255) NULL COMMENT 'Ghi chú xử lý của chủ trọ (Sprint 6)',
   created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (room_id) REFERENCES rooms(id),
